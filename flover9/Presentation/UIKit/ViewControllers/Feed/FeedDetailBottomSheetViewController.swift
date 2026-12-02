@@ -128,55 +128,30 @@ final class FeedDetailBottomSheetViewController: UIViewController {
             Task { [weak self] in
                 guard let self else { return }
                 await downloader.enqueue(self.mediaItems)
-                try? await Task.sleep(for: .seconds(1))
-                await downloader.enqueue(self.mediaItems)
-                try? await Task.sleep(for: .seconds(1))
-                await downloader.enqueue(self.mediaItems)
-                try? await Task.sleep(for: .seconds(1))
-                await downloader.enqueue(self.mediaItems)
-                try? await Task.sleep(for: .seconds(1))
-                await downloader.enqueue(self.mediaItems)
-                try? await Task.sleep(for: .seconds(1))
-                await downloader.enqueue(self.mediaItems)
-                try? await Task.sleep(for: .seconds(1))
-                await downloader.enqueue(self.mediaItems)
-                try? await Task.sleep(for: .seconds(1))
-                await downloader.enqueue(self.mediaItems)
-                try? await Task.sleep(for: .seconds(1))
-                await downloader.enqueue(self.mediaItems)
-                try? await Task.sleep(for: .seconds(1))
-                await downloader.enqueue(self.mediaItems)
-                try? await Task.sleep(for: .seconds(1))
-                await downloader.enqueue(self.mediaItems)
-                try? await Task.sleep(for: .seconds(1))
-                await downloader.enqueue(self.mediaItems)
-                try? await Task.sleep(for: .seconds(1))
-                await downloader.enqueue(self.mediaItems)
-                try? await Task.sleep(for: .seconds(1))
             }
         }
-        let shareAction = UIAction(
-            title: "공유",
-            image: UIImage(systemName: "square.and.arrow.up")
-        ) { [weak self] _ in
-            print("공유 버튼 눌림")
-        }
-        
-        let reportAction = UIAction(
-            title: "신고하기",
-            image: UIImage(systemName: "exclamationmark.bubble.fill"),
-            attributes: .destructive
-        ) { [weak self] _ in
-            print("신고 버튼 눌림")
-        }
+//        let shareAction = UIAction(
+//            title: "공유",
+//            image: UIImage(systemName: "square.and.arrow.up")
+//        ) { [weak self] _ in
+//            print("공유 버튼 눌림")
+//        }
+//        
+//        let reportAction = UIAction(
+//            title: "신고하기",
+//            image: UIImage(systemName: "exclamationmark.bubble.fill"),
+//            attributes: .destructive
+//        ) { [weak self] _ in
+//            print("신고 버튼 눌림")
+//        }
 
         let menu = UIMenu(
             title: "",
             children: [
                 downloadAction,
                 allDownloadAction,
-                shareAction,
-                reportAction
+//                shareAction,
+//                reportAction
             ]
         )
 
