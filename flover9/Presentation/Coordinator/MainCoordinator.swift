@@ -21,17 +21,20 @@ final class MainCoordinator: BaseCoordinator {
     override func start() {
         // 하위(자식)코디네이터 생성
         let homeCoordinator = makeHomeCoordinator()
+        let contentsCoordinator = makeContentsCoordinator()
         let profileCoordinator = makeProfileCoordinator()
         let adminCoordinator = makeAdminCoordinator()
         
         
         // 하위(자식) 코디네이터 등록
         addChild(homeCoordinator)
+        addChild(contentsCoordinator)
         addChild(profileCoordinator)
         addChild(adminCoordinator)
         
         // 하위 코디네이터 시작
         homeCoordinator.start()
+        contentsCoordinator.start()
         profileCoordinator.start()
         adminCoordinator.start()
         
@@ -44,6 +47,7 @@ final class MainCoordinator: BaseCoordinator {
         // 탭바에 연결할 화면들
         tabBarController.viewControllers = [
             homeCoordinator.navigationController,
+            contentsCoordinator.navigationController,
             profileCoordinator.navigationController,
             adminCoordinator.navigationController,        // 관리자 탭
             testC.navigationController
@@ -98,6 +102,24 @@ private extension MainCoordinator {
         coordinator.onWallpaper = { [weak self] in self?.showWallpaper() }
         coordinator.onReadyForShowHome = { [weak self] in
             self?.onReadyForShowHome?()                 
+        }
+        return coordinator
+    }
+    
+    func makeContentsCoordinator() -> ContentsCoordinator {
+        let navigationController = UINavigationController()
+        navigationController.tabBarItem = UITabBarItem(
+            title: "Contents",
+            image: UIImage(systemName: "play.rectangle"),
+            selectedImage: UIImage(systemName: "play.rectangle.fill")
+        )
+
+        let coordinator = ContentsCoordinator(
+            navigationController: navigationController,
+            container: container
+        )
+        coordinator.onRequestAppReset = { [weak self] in
+            self?.onRequestAppReset?()                           // 하위 요청을 상위로 전달
         }
         return coordinator
     }

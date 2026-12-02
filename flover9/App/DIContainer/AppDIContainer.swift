@@ -241,6 +241,12 @@ final class AppDIContainer {
         )
     }()
 
+    private lazy var videoReadUseCase: VideoReadUseCaseProtocol = {
+        let dataSource = SupabaseVideoRemoteDataSource(supabase: supabaseClient)
+        let repository = SupabaseVideoRepository(dataSource: dataSource)
+        return VideoReadUseCase(videoRepository: repository)
+    }()
+
     // 활성 멤버 목록 조회 UseCase
     private lazy var fetchMembersUseCase: FetchMembersUseCaseProtocol = {
         FetchMembersUseCase(
@@ -398,6 +404,10 @@ final class AppDIContainer {
     
     func makeWallpaperSearchViewModel() -> WallpaperSearchViewModel {
         WallpaperSearchViewModel(browse: makeBrowseWallpapersUseCase())
+    }
+    
+    func makeContentsViewModel() -> ContentsViewModel {
+        ContentsViewModel(videoReadUseCase: videoReadUseCase)
     }
     
     // MARK: - StoreMaker(ComposableArchitecture)
